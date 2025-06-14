@@ -8,13 +8,15 @@
 {
   # https://devenv.sh/basics/
   # https://devenv.sh/packages/
-  packages = with pkgs; [ ];
+  packages = with pkgs; [
+    cargo-watch
+  ];
 
   # https://devenv.sh/languages/
   languages.rust.enable = true;
 
   # https://devenv.sh/processes/
-  # processes.cargo-watch.exec = "cargo-watch";
+  processes.cargo-watch.exec = "just sink/watch";
 
   # https://devenv.sh/services/
   services.postgres.enable = true;
