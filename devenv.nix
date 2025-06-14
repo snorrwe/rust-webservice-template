@@ -10,6 +10,7 @@
   # https://devenv.sh/packages/
   packages = with pkgs; [
     cargo-watch
+    sqlx-cli
   ];
 
   # https://devenv.sh/languages/

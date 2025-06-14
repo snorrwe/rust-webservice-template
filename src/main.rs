@@ -1,3 +1,4 @@
+use anyhow::Context;
 use axum::{extract, response::IntoResponse, routing};
 use tokio::signal;
 use tower_http::{
@@ -55,6 +56,16 @@ async fn shutdown_signal() {
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     init()?;
+
+    let dburl = std::env::var("DATABASE_URL").ok();
+    let pool = sqlx::postgres::PgPool::connect(dburl.as_deref().unwrap_or("localhost:5432"))
+        .await
+        .context("Failed to connect to database")?;
+
+    sqlx::migrate!()
+        .run(&pool)
+        .await
+        .context("Failed to apply migrations")?;
 
     let addr: std::net::SocketAddr = std::env::var("ADDRESS")
         .ok()
